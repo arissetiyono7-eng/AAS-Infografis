@@ -144,6 +144,15 @@
       .sec-head h2{font-size:clamp(24px,4.5vw,32px);font-weight:800}
       .sec-sub{color:var(--ink-soft);margin:0 0 18px;font-size:16.5px;max-width:46em}
 
+      /* ---------- PEMBATAS HARI ---------- */
+      .day-div{
+        margin-top:48px;background:var(--teal-dark);color:#fdf6e7;border-radius:var(--radius);
+        padding:20px 22px;box-shadow:var(--shadow);scroll-margin-top:76px;
+      }
+      @media (prefers-color-scheme: dark){ .day-div{background:#0b3f36} }
+      .day-div b{font-family:"Baloo 2";font-size:clamp(22px,4.5vw,28px);display:block}
+      .day-div span{font-size:16px;color:#e8f2ec}
+
       .grid{display:grid;gap:16px}
       @media(min-width:720px){ .grid.c2{grid-template-columns:1fr 1fr} .grid.c3{grid-template-columns:repeat(3,1fr)} }
       .card{
@@ -368,10 +377,11 @@
     <header class="hero">
       <div class="hero-in">
         <div>
-          <h1>Halo, Hanif! Siap Belajar untuk <span class="hl">Ujian Hari Senin?</span></h1>
-          <p class="lead">Infografis seru dari kisi-kisi AAS Kelas 2 Salman Al Farisi — ada 3 surah pendek, hadits, kisah nabi, permainan menjodohkan, kartu hafalan, dan kuis berhadiah bintang.</p>
+          <h1>Halo, Hanif! Siap Belajar untuk <span class="hl">Ujian Senin &amp; Selasa?</span></h1>
+          <p class="lead">Infografis seru dari kisi-kisi AAS Kelas 2 Salman Al Farisi — Senin: 3 surah pendek, hadits, kisah nabi, dan permainan; Selasa: wudlu, tayamum, adzan, dan kisah 3 nabi. Ada kartu hafalan dan kuis berhadiah bintang!</p>
           <div class="chips">
             <span class="chip solid">Senin, 7 Desember 2026</span>
+            <span class="chip solid">Selasa, 8 Desember 2026</span>
             <span class="chip">Kelas 2 Salman Al Farisi</span>
             <span class="chip">SD Muhammadiyah 1 Sedati</span>
           </div>
@@ -383,6 +393,14 @@
             <div class="subj-card">
               <b>Aqidah Akhlak</b>
               <span>60 menit &bull; 20 soal &bull; Iman kepada nabi &amp; kitab, akhlak jujur, adab sehari-hari</span>
+            </div>
+            <div class="subj-card">
+              <b>Ibadah Syariah</b>
+              <span>60 menit &bull; 20 soal &bull; Wudlu, tayamum, adzan &amp; iqamah</span>
+            </div>
+            <div class="subj-card">
+              <b>Tarikh Islam</b>
+              <span>60 menit &bull; 20 soal &bull; Nabi Hud, Sholih &amp; Dawud</span>
             </div>
           </div>
           <div class="format-chips" style="margin:0 0 6px">
@@ -401,8 +419,8 @@
 
     <div class="wrap">
       <div class="starbar" role="status">
-        <span class="stars" id="starDisplay">☆☆☆☆☆☆☆☆</span>
-        <span>Bintang Belajarku: <span id="starCount">0</span> dari 8</span>
+        <span class="stars" id="starDisplay">☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆</span>
+        <span>Bintang Belajarku: <span id="starCount">0</span> dari 15</span>
         <small>Kumpulkan bintang dari tombol “Sudah Hafal”, permainan menjodohkan, dan kuis!</small>
       </div>
 
@@ -415,6 +433,11 @@
           <a href="#adab">Adab</a>
           <a href="#kartu">Kartu Hafalan</a>
           <a href="#kuis">Kuis Seru</a>
+          <a href="#wudlu">Wudlu &amp; Tayamum</a>
+          <a href="#adzan">Adzan &amp; Iqamah</a>
+          <a href="#tarikh">Kisah 3 Nabi</a>
+          <a href="#kartu2">Kartu Selasa</a>
+          <a href="#kuis2">Kuis Selasa</a>
         </div>
       </nav>
 
@@ -732,12 +755,148 @@
         </div>
       </section>
 
+      <!-- ============ SELASA, 8 DESEMBER ============ -->
+      <div class="day-div" id="selasa">
+        <b>📅 Selasa, 8 Desember 2026</b>
+        <span>Ibadah Syariah &amp; Tarikh Islam — wudlu, tayamum, adzan, dan kisah 3 nabi.</span>
+      </div>
+
+      <section id="wudlu">
+        <div class="sec-head"><div class="sec-num blue">8</div><h2>Ibadah Syariah — Wudlu &amp; Tayamum</h2></div>
+        <p class="sec-sub">Materi Ibadah Syariah soal nomor 1–11 (60 menit • 20 soal • PG 4, PGK 8, Menjodohkan 2, Isian 1, Uraian 5). Wudlu dan tayamum adalah cara bersuci sebelum sholat.</p>
+        <div class="grid c2">
+          <article class="card">
+            <h3 style="font-size:21px;margin-bottom:10px">Wudlu — Bersuci dengan Air</h3>
+            <div class="meaning" style="margin-top:0"><b>Arti wudlu:</b> bersuci dengan air untuk menghilangkan hadas kecil, supaya sah sholat dan ibadah lainnya.</div>
+            <h3 style="font-size:19px;margin:16px 0 10px">Rukun Wudlu (6 rukun, harus tertib)</h3>
+            <div class="flow">
+              <div class="step"><span class="ball" style="background:var(--solid-blue)">1</span><div class="txt"><b>Niat</b>Berniat wudlu di dalam hati karena Allah.</div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-blue)">2</span><div class="txt"><b>Membasuh muka</b>Dari ujung rambut sampai dagu, dan dari telinga kanan sampai telinga kiri.</div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-blue)">3</span><div class="txt"><b>Membasuh kedua tangan sampai siku</b>Tangan kanan dulu, lalu tangan kiri, sampai siku.</div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-blue)">4</span><div class="txt"><b>Mengusap sebagian kepala</b>Mengusap sebagian kepala dengan air.</div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-blue)">5</span><div class="txt"><b>Membasuh kedua kaki sampai mata kaki</b>Kaki kanan dulu, lalu kaki kiri, sampai mata kaki.</div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-blue)">6</span><div class="txt"><b>Tertib</b>Melakukan semua rukun secara berurutan, tidak boleh acak.</div></div>
+            </div>
+            <p style="margin:12px 0 0;font-size:15px;color:var(--ink-soft)"><b>Ingat:</b> rukun itu wajib — kalau satu tertinggal, wudlunya tidak sah. Sunnahnya: cuci tangan, berkumur, dan istinsyaq dulu sebelum membasuh muka.</p>
+          </article>
+          <article class="card">
+            <h3 style="font-size:21px;margin-bottom:10px">Yang Membatalkan Wudlu</h3>
+            <p style="margin:0 0 10px">Kalau salah satu ini terjadi, wudlu batal dan harus wudlu lagi sebelum sholat.</p>
+            <div class="trait-grid">
+              <div class="trait"><span class="n">✗</span>Buang air kecil atau buang air besar</div>
+              <div class="trait"><span class="n">✗</span>Kentut</div>
+              <div class="trait"><span class="n">✗</span>Tidur nyenyak (tidak sadar)</div>
+              <div class="trait"><span class="n">✗</span>Hilang akal (pingsan atau mabuk)</div>
+            </div>
+            <h3 style="font-size:21px;margin:18px 0 10px">Tayamum — Bersuci dengan Debu</h3>
+            <div class="meaning"><b>Arti tayamum:</b> bersuci dengan debu atau tanah yang suci sebagai pengganti wudlu atau mandi, saat tidak ada air atau tidak bisa memakai air.</div>
+            <p style="margin:12px 0 0"><b>Sejarahnya:</b> tayamum disyariatkan ketika rombongan kehilangan air dalam perjalanan — Allah memberi kemudahan lewat QS. An-Nisa' ayat 43.</p>
+            <div class="flow" style="margin-top:12px">
+              <div class="step"><span class="ball" style="background:var(--solid-blue)">1</span><div class="txt"><b>Niat</b>Berniat tayamum karena Allah.</div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-blue)">2</span><div class="txt"><b>Mengusap muka</b>Tempelkan kedua telapak tangan ke debu yang suci, lalu usapkan ke muka.</div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-blue)">3</span><div class="txt"><b>Mengusap kedua tangan sampai siku</b>Tempelkan lagi ke debu, lalu usap tangan kanan dan kiri sampai siku.</div></div>
+            </div>
+            <p style="margin:12px 0 0;font-size:15px;color:var(--ink-soft)"><b>Alat tayamum:</b> debu atau tanah yang suci dan bersih.</p>
+          </article>
+        </div>
+        <div style="text-align:center;margin-top:16px"><button class="btn ghost hafal-btn">Sudah Hafal ★</button></div>
+      </section>
+
+      <section id="adzan">
+        <div class="sec-head"><div class="sec-num amber">9</div><h2>Adzan &amp; Iqamah</h2></div>
+        <p class="sec-sub">Materi Ibadah Syariah soal nomor 12–20. Adzan memanggil kita untuk sholat; iqamah menandakan sholat segera dimulai.</p>
+        <div class="grid c2">
+          <article class="card">
+            <h3 style="font-size:21px;margin-bottom:10px">Adzan — Seruan Sholat</h3>
+            <div class="meaning" style="margin-top:0"><b>Arti adzan:</b> seruan untuk memanggil umat Islam agar segera melaksanakan sholat.</div>
+            <p style="margin:12px 0 0"><b>Muadzin</b> adalah orang yang mengumandangkan adzan.</p>
+            <p style="margin:8px 0 0"><b>Sebelum adzan,</b> muadzin berwudlu, memakai pakaian yang bersih, dan menghadap kiblat.</p>
+            <h3 style="font-size:19px;margin:16px 0 6px">Lafadz Adzan</h3>
+            <div class="ayat-item"><div class="ar arab">اللَّهُ أَكْبَرُ</div><div class="tr"><b>Allahu Akbar (4×)</b> — Allah Maha Besar</div></div>
+            <div class="ayat-item"><div class="ar arab">أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ</div><div class="tr"><b>Asyhadu an laa ilaaha illallah (2×)</b> — Aku bersaksi tiada Tuhan selain Allah</div></div>
+            <div class="ayat-item"><div class="ar arab">أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</div><div class="tr"><b>Asyhadu anna Muhammadan Rasulullah (2×)</b> — Aku bersaksi Muhammad utusan Allah</div></div>
+            <div class="ayat-item"><div class="ar arab">حَيَّ عَلَى الصَّلَاةِ</div><div class="tr"><b>Hayya 'alash shalah (2×)</b> — Marilah sholat</div></div>
+            <div class="ayat-item"><div class="ar arab">حَيَّ عَلَى الْفَلَاحِ</div><div class="tr"><b>Hayya 'alal falah (2×)</b> — Marilah menuju kemenangan</div></div>
+            <div class="ayat-item"><div class="ar arab">اللَّهُ أَكْبَرُ</div><div class="tr"><b>Allahu Akbar (2×)</b> — Allah Maha Besar</div></div>
+            <div class="ayat-item"><div class="ar arab">لَا إِلَهَ إِلَّا اللَّهُ</div><div class="tr"><b>Laa ilaaha illallah (1×)</b> — Tiada Tuhan selain Allah</div></div>
+            <p style="margin:10px 0 0;font-size:15px;color:var(--ink-soft)"><b>Adzan Subuh:</b> setelah “Hayya 'alal falah”, ditambah <span class="say">Ash-shalatu khairun minan naum</span> (2×) — sholat lebih baik daripada tidur.</p>
+          </article>
+          <article class="card">
+            <h3 style="font-size:21px;margin-bottom:10px">Iqamah — Sholat Segera Dimulai</h3>
+            <div class="meaning" style="margin-top:0"><b>Arti iqamah:</b> seruan bahwa sholat berjamaah akan segera dimulai — lebih cepat dan lebih singkat dari adzan.</div>
+            <p style="margin:12px 0 0">Lafadz iqamah hampir sama dengan adzan, tetapi setiap lafadz dibaca <b>satu kali</b> (kecuali takbir), dan ada tambahan:</p>
+            <div class="ayat-item" style="margin-top:10px"><div class="ar arab">قَدْ قَامَتِ الصَّلَاةُ</div><div class="tr"><b>Qad qamatish shalah (2×)</b> — Sholat akan segera didirikan</div></div>
+            <h3 style="font-size:19px;margin:16px 0 10px">Sikap Setelah Iqamah</h3>
+            <div class="flow">
+              <div class="step"><span class="ball" style="background:var(--solid-coral)">1</span><div class="txt"><b>Berdiri</b>Segera berdiri dari tempat duduk.</div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-coral)">2</span><div class="txt"><b>Merapatkan shaf</b>Luruskan dan rapatkan barisan sholat.</div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-coral)">3</span><div class="txt"><b>Bersiap sholat</b>Tenang dan khusyuk, menunggu imam memulai takbiratul ihram.</div></div>
+            </div>
+            <div class="meaning"><b>Bedanya adzan dan iqamah:</b> adzan memanggil dari jauh (lafadz diulang dua kali), iqamah menandakan sholat akan segera dimulai (lafadz sekali, plus “Qad qamatish shalah”).</div>
+          </article>
+        </div>
+        <div style="text-align:center;margin-top:16px"><button class="btn ghost hafal-btn">Sudah Hafal ★</button></div>
+      </section>
+
+      <section id="tarikh">
+        <div class="sec-head"><div class="sec-num coral">10</div><h2>Tarikh Islam — Kisah 3 Nabi</h2></div>
+        <p class="sec-sub">Materi Tarikh Islam (60 menit • 20 soal • PG 4, PGK 9, Menjodohkan 1, Isian 2, Uraian 4). Setiap kisah punya teladan untuk kita tiru.</p>
+        <div class="grid c3">
+          <article class="card pillar">
+            <div class="ic" style="background:var(--blue-soft)"><span style="font-size:28px">🌪️</span></div>
+            <h3>Nabi Hud a.s. &amp; Kaum 'Aad</h3>
+            <p><b>QS. Ibrahim ayat 7.</b> Nabi Hud mengajak kaum 'Aad menyembah Allah saja dan meninggalkan berhala.</p>
+            <p>Kaum 'Aad itu kuat dan besar, tetapi mereka <b>sombong</b>: menolak dakwah dan mengejek Nabi Hud.</p>
+            <p>Allah menurunkan azab berupa <b>angin kencang yang sangat dingin</b> selama tujuh malam delapan hari.</p>
+            <div class="contoh"><b>Pelajaran:</b> jangan sombong! Bersyukurlah kepada Allah — Allah berjanji akan menambah nikmat bagi orang yang bersyukur (QS. Ibrahim: 7).</div>
+          </article>
+          <article class="card pillar">
+            <div class="ic" style="background:var(--amber-soft)"><span style="font-size:28px">🐪</span></div>
+            <h3>Nabi Sholih a.s. &amp; Kaum Tsamud</h3>
+            <p><b>QS. Huud ayat 61.</b> Nabi Sholih mengajak kaum Tsamud menyembah Allah saja.</p>
+            <p>Sebagai mukjizat, Allah mengeluarkan <b>unta betina</b> dari batu — tetapi kaum Tsamud malah <b>membunuh unta</b> itu dan menantang azab.</p>
+            <p>Allah membinasakan mereka dengan <b>gempa dan suara petir yang menggelegar</b>.</p>
+            <div class="contoh"><b>Pelajaran:</b> jangan sombong dan jangan merusak nikmat Allah — taatlah kepada-Nya.</div>
+          </article>
+          <article class="card pillar">
+            <div class="ic" style="background:var(--teal-soft)"><span style="font-size:28px">👑</span></div>
+            <h3>Nabi Daud a.s.</h3>
+            <p><b>QS. Shaad ayat 20.</b> Nabi Daud adalah nabi yang <b>sabar, disiplin, rajin beribadah, adil, dan pandai besi</b>. Suaranya merdu dan ia menerima Kitab Zabur.</p>
+            <p>Ketika Raja Thalut melawan raksasa <b>Jalut</b>, Daud yang masih muda mengalahkan Jalut dengan ketapel atas izin Allah.</p>
+            <p>Allah memberi Daud <b>kerajaan dan hikmah</b> (kebijaksanaan) — ia menjadi raja yang adil.</p>
+            <div class="contoh"><b>Teladan untuk kita:</b> sabar dan hormat di sekolah, disiplin seperti Nabi Daud.</div>
+          </article>
+        </div>
+        <div style="text-align:center;margin-top:16px"><button class="btn ghost hafal-btn">Sudah Hafal ★</button></div>
+      </section>
+
+      <section id="kartu2">
+        <div class="sec-head"><div class="sec-num green">11</div><h2>Kartu Hafalan Kilat — Selasa</h2></div>
+        <p class="sec-sub">Kartu kilat untuk Ibadah Syariah dan Tarikh Islam. Ketuk kartunya untuk membalik dan melihat jawabannya!</p>
+        <div class="fc-grid" id="fcGrid2"></div>
+      </section>
+
+      <section id="kuis2">
+        <div class="sec-head"><div class="sec-num pink">12</div><h2>Kuis Seru — Selasa!</h2></div>
+        <p class="sec-sub">14 soal latihan buatan dari topik kisi-kisi Ibadah Syariah dan Tarikh Islam — bukan soal ujian asli. Jawab dengan tenang, baca penjelasannya, dan kumpulkan bintang!</p>
+        <div class="quiz" id="quizBox2">
+          <div class="meta"><span id="qProgress2">Soal 1 dari 14</span><span id="qScore2">Skor: 0</span></div>
+          <div class="bar"><i id="qBar2"></i></div>
+          <h3 id="qText2"></h3>
+          <div class="opts" id="qOpts2"></div>
+          <div class="feedback" id="qFeed2" role="status"></div>
+          <div class="nextrow"><button class="btn amber" id="qNext2" style="display:none">Soal Berikutnya →</button></div>
+        </div>
+      </section>
+
       <!-- ============ PENUTUP ============ -->
       <section>
-        <div class="sec-head"><div class="sec-num teal" style="background:var(--solid-teal)">✓</div><h2>Malam Sebelum Ujian</h2></div>
+        <div class="sec-head"><div class="sec-num teal" style="background:var(--solid-teal)">✓</div><h2>Malam Sebelum Ujian — Senin &amp; Selasa</h2></div>
         <ul class="check">
           <li>Murojaah QS. Al-Kautsar, Al-Ma'un, dan Al-Quraisy sekali lagi</li>
           <li>Ulangi pasangan 4 kitab suci dan nabinya</li>
+          <li>Murojaah wudlu, tayamum, dan lafadz adzan</li>
+          <li>Ulangi kisah Nabi Hud, Sholih, dan Dawud</li>
           <li>Siapkan alat tulis, seragam, dan tas sekolah</li>
           <li>Tidur lebih awal supaya badan segar</li>
           <li>Sarapan pagi sebelum berangkat</li>
@@ -747,13 +906,13 @@
 
       <footer>
         <p class="dua">Bismillah, Hanif pasti bisa! Semangat ya!</p>
-        <p>Dibuat dari kisi-kisi resmi AAS Semester I 2026/2027 — Al-Qur'an Hadist (90 menit) &amp; Aqidah Akhlak (60 menit), Kelas 2 Salman Al Farisi, SD Muhammadiyah 1 Sedati.</p>
+        <p>Dibuat dari kisi-kisi resmi AAS Semester I 2026/2027 — Al-Qur'an Hadist (90 menit), Aqidah Akhlak (60 menit), Ibadah Syariah (60 menit) &amp; Tarikh Islam (60 menit), Kelas 2 Salman Al Farisi, SD Muhammadiyah 1 Sedati.</p>
       </footer>
     </div>
 
     <script>
       /* ---------- STAR TRACKER ---------- */
-      var MAXSTARS = 8, stars = 0, starSources = {};
+      var MAXSTARS = 15, stars = 0, starSources = {};
       function addStar(key){
         if(starSources[key]) return;
         starSources[key] = true;
@@ -884,6 +1043,32 @@
         fcGrid.appendChild(b);
       });
 
+      /* ---------- FLASHCARDS SELASA ---------- */
+      var cards2 = [
+        { q: "Rukun wudlu ada berapa?", a: "6 rukun", s: "Niat, muka, tangan, kepala, kaki, tertib." },
+        { q: "Yang membatalkan wudlu adalah…", a: "Buang air, kentut, tidur nyenyak, hilang akal", s: "Kalau batal, wudlu lagi sebelum sholat." },
+        { q: "Tayamum memakai apa?", a: "Debu / tanah yang suci", s: "Pengganti wudlu saat tidak ada air." },
+        { q: "Gerakan tayamum: niat, lalu…", a: "Usap muka, lalu usap kedua tangan", s: "Tangan diusap sampai siku." },
+        { q: "Orang yang mengumandangkan adzan disebut…", a: "Muadzin", s: "Sebelum adzan: berwudlu dan menghadap kiblat." },
+        { q: "“Qad qamatish shalah” artinya…", a: "Sholat akan segera didirikan", s: "Lafadz ini hanya ada di iqamah." },
+        { q: "Setelah iqamah, kita sebaiknya…", a: "Berdiri dan merapatkan shaf", s: "Tenang dan khusyuk menunggu imam." },
+        { q: "Azab kaum 'Aad berupa…", a: "Angin kencang yang sangat dingin", s: "Kaum 'Aad sombong dan menolak dakwah Nabi Hud." },
+        { q: "Nabi Daud mengalahkan siapa?", a: "Jalut si raksasa", s: "Lalu Allah memberinya kerajaan dan hikmah." }
+      ];
+      var fcGrid2 = document.getElementById("fcGrid2");
+      var flippedCount2 = 0;
+      cards2.forEach(function(c){
+        var b = document.createElement("button");
+        b.className = "fc"; b.setAttribute("aria-label", "Kartu hafalan Selasa: " + c.q);
+        b.innerHTML = '<div class="fc-in"><div class="fc-face fc-front"><div class="q">' + c.q + '</div><div class="hint">Ketuk untuk membalik</div></div><div class="fc-face fc-back"><div class="a">' + c.a + '<small>' + c.s + '</small></div></div></div>';
+        b.addEventListener("click", function(){
+          var was = b.classList.contains("flipped");
+          b.classList.toggle("flipped");
+          if(!was){ flippedCount2++; if(flippedCount2 >= 5) addStar("cards2"); }
+        });
+        fcGrid2.appendChild(b);
+      });
+
       /* ---------- QUIZ ---------- */
       var quiz = [
         { q: "QS. Al-Kautsar artinya adalah…", opts: ["Nikmat yang banyak", "Barang yang berguna", "Suku Quraisy", "Orang-orang kafir"], ans: 0, why: "Al-Kautsar artinya nikmat yang banyak dari Allah." },
@@ -961,6 +1146,83 @@
       }
       renderQ();
       renderStars();
+
+      /* ---------- QUIZ SELASA ---------- */
+      var quiz2 = [
+        { q: "Wudlu artinya…", opts: ["Bersuci dengan air untuk menghilangkan hadas kecil", "Mandi dengan sabun dan sampo", "Bersuci dengan debu yang suci", "Berdoa sebelum makan"], ans: 0, why: "Wudlu adalah bersuci dengan air untuk menghilangkan hadas kecil, supaya sah sholat." },
+        { q: "Rukun wudlu yang pertama adalah…", opts: ["Membasuh muka", "Niat", "Mengusap kepala", "Membasuh kaki"], ans: 1, why: "Rukun wudlu ada 6 dan yang pertama adalah niat, lalu membasuh muka." },
+        { q: "Setelah membasuh muka, gerakan wudlu berikutnya adalah…", opts: ["Membasuh kedua kaki", "Mengusap kepala", "Membasuh kedua tangan sampai siku", "Berdoa dulu"], ans: 2, why: "Urutan wudlu: niat, muka, kedua tangan sampai siku, kepala, kedua kaki sampai mata kaki, tertib." },
+        { q: "Yang membatalkan wudlu adalah…", opts: ["Tersenyum", "Kentut", "Minum air", "Membaca buku"], ans: 1, why: "Buang air kecil/besar, kentut, tidur nyenyak, dan hilang akal membatalkan wudlu." },
+        { q: "Tayamum dilakukan dengan…", opts: ["Air bersih", "Debu atau tanah yang suci", "Sabun dan air", "Daun yang bersih"], ans: 1, why: "Tayamum adalah bersuci dengan debu atau tanah yang suci, pengganti wudlu saat tidak ada air." },
+        { q: "Gerakan tayamum yang benar adalah…", opts: ["Mengusap kaki dulu", "Niat, mengusap muka, lalu mengusap kedua tangan", "Membasuh muka dengan air", "Mengusap kepala saja"], ans: 1, why: "Tayamum: niat, usap muka, lalu usap kedua tangan sampai siku — semuanya dengan debu yang suci." },
+        { q: "Orang yang mengumandangkan adzan disebut…", opts: ["Muadzin", "Imam", "Makmum", "Khatib"], ans: 0, why: "Muadzin adalah orang yang mengumandangkan adzan. Sebelum adzan, ia berwudlu dan menghadap kiblat." },
+        { q: "“Hayya 'alash shalah” artinya…", opts: ["Marilah makan", "Marilah sholat", "Marilah tidur", "Marilah bermain"], ans: 1, why: "Hayya 'alash shalah artinya marilah sholat; Hayya 'alal falah artinya marilah menuju kemenangan." },
+        { q: "Lafadz “Qad qamatish shalah” terdapat pada…", opts: ["Adzan", "Iqamah", "Doa sebelum makan", "Doa sebelum tidur"], ans: 1, why: "Qad qamatish shalah artinya sholat akan segera didirikan — lafadz ini hanya ada di iqamah, bukan di adzan." },
+        { q: "Nabi Hud a.s. berdakwah kepada kaum…", opts: ["Tsamud", "'Aad", "Bani Israil", "Quraisy"], ans: 1, why: "Nabi Hud mengajak kaum 'Aad menyembah Allah saja, tetapi mereka sombong dan menolak." },
+        { q: "Azab yang menimpa kaum 'Aad adalah…", opts: ["Banjir besar", "Angin kencang yang sangat dingin", "Gempa bumi", "Hujan batu"], ans: 1, why: "Allah menurunkan angin kencang yang sangat dingin selama tujuh malam delapan hari kepada kaum 'Aad." },
+        { q: "Mukjizat Nabi Sholih a.s. adalah…", opts: ["Tongkat menjadi ular", "Unta betina", "Membelah bulan", "Kapal besar"], ans: 1, why: "Allah mengeluarkan unta betina dari batu sebagai mukjizat Nabi Sholih, tetapi kaum Tsamud membunuh unta itu." },
+        { q: "Nabi Daud a.s. mengalahkan raksasa bernama…", opts: ["Thalut", "Jalut", "Fir'aun", "Namrud"], ans: 1, why: "Daud yang masih muda mengalahkan Jalut si raksasa dengan ketapel atas izin Allah. Thalut adalah rajanya." },
+        { q: "Setelah mengalahkan Jalut, Allah memberi Nabi Daud…", opts: ["Harta yang sangat banyak", "Kerajaan dan hikmah", "Istana dari emas", "Pasukan yang besar"], ans: 1, why: "Allah memberi Daud kerajaan dan hikmah (kebijaksanaan), lalu ia menjadi raja yang adil." }
+      ];
+      var qi2 = 0, qScore2 = 0, answered2 = false, quizDone2 = false;
+      var qText2 = document.getElementById("qText2"), qOpts2 = document.getElementById("qOpts2"),
+          qFeed2 = document.getElementById("qFeed2"), qNext2 = document.getElementById("qNext2"),
+          qProgress2 = document.getElementById("qProgress2"), qScoreEl2 = document.getElementById("qScore2"),
+          qBar2 = document.getElementById("qBar2"), quizBox2 = document.getElementById("quizBox2");
+      function renderQ2(){
+        answered2 = false;
+        var item = quiz2[qi2];
+        qProgress2.textContent = "Soal " + (qi2 + 1) + " dari " + quiz2.length;
+        qScoreEl2.textContent = "Skor: " + qScore2;
+        qBar2.style.width = (qi2 / quiz2.length * 100) + "%";
+        qText2.textContent = item.q;
+        qFeed2.innerHTML = "";
+        qNext2.style.display = "none";
+        qOpts2.innerHTML = "";
+        item.opts.forEach(function(opt, i){
+          var b = document.createElement("button");
+          b.className = "opt"; b.textContent = opt;
+          b.addEventListener("click", function(){ answer2(i, b); });
+          qOpts2.appendChild(b);
+        });
+      }
+      function answer2(i, btn){
+        if(answered2) return;
+        answered2 = true;
+        var item = quiz2[qi2];
+        var btns = qOpts2.querySelectorAll(".opt");
+        btns.forEach(function(b, j){ b.disabled = true; if(j === item.ans) b.classList.add("right"); });
+        if(i === item.ans){
+          qScore2++;
+          qFeed2.innerHTML = "Betul! Hebat sekali! <span class='why'>" + item.why + "</span>";
+        } else {
+          btn.classList.add("wrong");
+          qFeed2.innerHTML = "Belum tepat, tidak apa-apa — kita belajar! <span class='why'>" + item.why + "</span>";
+        }
+        qScoreEl2.textContent = "Skor: " + qScore2;
+        qBar2.style.width = ((qi2 + 1) / quiz2.length * 100) + "%";
+        qNext2.textContent = (qi2 === quiz2.length - 1) ? "Lihat Hasilnya!" : "Soal Berikutnya →";
+        qNext2.style.display = "inline-flex";
+      }
+      qNext2.addEventListener("click", function(){
+        qi2++;
+        if(qi2 < quiz2.length){ renderQ2(); }
+        else { showFinal2(); }
+      });
+      function showFinal2(){
+        var starsEarned = qScore2 >= 12 ? 3 : (qScore2 >= 8 ? 2 : 1);
+        var starStr = "";
+        for(var i = 0; i < 3; i++) starStr += (i < starsEarned ? "★" : "☆");
+        var msg = qScore2 >= 12 ? "Masya Allah, luar biasa! Hanif sudah sangat siap ujian Selasa!" :
+                  qScore2 >= 8 ? "Hebat! Sedikit murojaah lagi, pasti makin siap!" :
+                  "Bagus sudah berani mencoba! Yuk baca lagi infografisnya, lalu coba lagi.";
+        quizBox2.innerHTML = '<div class="final"><div class="bigstars">' + starStr + '</div>' +
+          '<h3>Skor Akhir: ' + qScore2 + ' dari ' + quiz2.length + '</h3><p>' + msg + '</p>' +
+          '<button class="btn amber" id="qRetry2">Main Kuis Lagi</button></div>';
+        if(!quizDone2){ quizDone2 = true; addStar("quiz1b"); if(qScore2 >= 8) addStar("quiz2b"); if(qScore2 >= 12) addStar("quiz3b"); }
+        document.getElementById("qRetry2").addEventListener("click", function(){ location.hash = "kuis2"; location.reload(); });
+      }
+      renderQ2();
     </script>
       <script src="api.js"></script>
   </body>
