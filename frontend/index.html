@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Infografis Belajar AAS — Faqih Kelas 2</title>
+    <title>Infografis Belajar AAS — Hanif Kelas 2</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
@@ -22,14 +22,21 @@
         --teal-soft:#dff2ec;
         --amber:#f2a81d;
         --amber-soft:#fdeecb;
-        --coral:#ee6c4d;
-        --coral-soft:#fde3da;
-        --blue:#2e86ab;
-        --blue-soft:#dceff7;
-        --green:#43a35f;
-        --green-soft:#e0f2e4;
-        --pink:#d9577e;
-        --pink-soft:#fbe3ec;
+        --coral:#d53914;
+        --coral-soft:#fae7e3;
+        --blue:#2b7d9f;
+        --blue-soft:#e6eff3;
+        --green:#36824c;
+        --green-soft:#e7f0ea;
+        --pink:#d23a68;
+        --pink-soft:#fae7ed;
+        /* deep "solid" tones: same in light & dark mode, used for surfaces
+           that carry white text (dark-mode bright accents are too light) */
+        --solid-teal:#0e7c6b;
+        --solid-coral:#d53914;
+        --solid-blue:#2b7d9f;
+        --solid-green:#36824c;
+        --solid-pink:#d23a68;
         --shadow:0 4px 0 rgba(34,51,46,.10), 0 14px 30px -18px rgba(34,51,46,.35);
         --radius:20px;
       }
@@ -329,6 +336,27 @@
       footer{margin-top:48px;text-align:center;color:var(--ink-soft);font-size:14.5px;font-weight:600}
       footer .dua{font-family:"Baloo 2";font-size:19px;color:var(--ink)}
 
+      /* ---------- DARK MODE: solid surfaces stay deep ---------- */
+      /* Bright dark-mode accents are for text on dark surfaces only. Every
+         solid surface that carries white text uses the deep --solid-* tones,
+         and line icons use the bright accents so they stay visible. */
+      @media (prefers-color-scheme: dark){
+        .sec-num{background:var(--solid-teal)}
+        .sec-num.coral{background:var(--solid-coral)} .sec-num.blue{background:var(--solid-blue)}
+        .sec-num.pink{background:var(--solid-pink)} .sec-num.green{background:var(--solid-green)}
+        .surah-top.teal{background:var(--solid-teal)} .surah-top.coral{background:var(--solid-coral)}
+        .surah-top.blue{background:var(--solid-blue)} .surah-top.pink{background:var(--solid-pink)}
+        .btn{background:var(--solid-teal)} .btn.coral{background:var(--solid-coral)} .btn.blue{background:var(--solid-blue)}
+        .btn.done,.opt.right{background:var(--solid-green)} .opt.wrong{background:var(--solid-coral)}
+        .trait .n{background:var(--solid-coral)} .bignum{background:var(--solid-teal)}
+        .step .ball{background:var(--solid-teal)} .fc-back{background:var(--solid-teal)}
+        .book[style*="amber-soft"] svg,.ic[style*="amber-soft"] svg{stroke:#f5bc4a}
+        .book[style*="teal-soft"] svg,.ic[style*="teal-soft"] svg{stroke:#35b79e}
+        .book[style*="blue-soft"] svg{stroke:#6db9d8}
+        .book[style*="green-soft"] svg{stroke:#6fce8a}
+        .ic[style*="pink-soft"] svg{stroke:#f08bab}
+      }
+
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
         .fc-in,.quiz .bar i{transition:none}
@@ -340,7 +368,7 @@
     <header class="hero">
       <div class="hero-in">
         <div>
-          <h1>Halo, Faqih! Siap Belajar untuk <span class="hl">Ujian Hari Senin?</span></h1>
+          <h1>Halo, Hanif! Siap Belajar untuk <span class="hl">Ujian Hari Senin?</span></h1>
           <p class="lead">Infografis seru dari kisi-kisi AAS Kelas 2 Salman Al Farisi — ada 3 surah pendek, hadits, kisah nabi, permainan menjodohkan, kartu hafalan, dan kuis berhadiah bintang.</p>
           <div class="chips">
             <span class="chip solid">Senin, 7 Desember 2026</span>
@@ -506,7 +534,7 @@
             <div class="trait"><span class="n">3</span>Lalai dan menunda-nunda sholat</div>
             <div class="trait"><span class="n">4</span>Berbuat riya — beribadah karena ingin dipuji</div>
             <div class="trait"><span class="n">5</span>Enggan memberikan bantuan, walau hanya barang yang berguna</div>
-            <div class="trait" style="background:var(--green-soft)"><span class="n" style="background:var(--green)">✓</span>Kita kebalikannya: penyayang, suka berbagi, rajin sholat!</div>
+            <div class="trait" style="background:var(--green-soft)"><span class="n" style="background:var(--solid-green)">✓</span>Kita kebalikannya: penyayang, suka berbagi, rajin sholat!</div>
           </div>
         </div>
 
@@ -593,13 +621,13 @@
             <p>Berisi puji-pujian dan doa kepada Allah.</p>
           </article>
           <article class="card kitab-card">
-            <div class="book" style="background:var(--blue-soft)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2e86ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="book" style="background:var(--blue-soft)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2b7d9f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
             <h3>Injil</h3>
             <div class="to">Diterima Nabi Isa AS</div>
             <p>Kitab untuk Bani Israil, berisi petunjuk dan kabar gembira.</p>
           </article>
           <article class="card kitab-card">
-            <div class="book" style="background:var(--green-soft)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2e7d43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="book" style="background:var(--green-soft)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#36824c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
             <h3>Al-Qur'an</h3>
             <div class="to">Diterima Nabi Muhammad ﷺ</div>
             <p>Kitab terakhir dan penyempurna, untuk seluruh manusia sampai akhir zaman.</p>
@@ -640,7 +668,7 @@
             <div class="contoh"><b>Hadits kejujuran:</b> “Sesungguhnya kejujuran itu membawa kepada kebaikan, dan kebaikan membawa ke surga.” (HR. Bukhari &amp; Muslim)</div>
           </article>
           <article class="card pillar">
-            <div class="ic" style="background:var(--pink-soft)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d9577e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="ic" style="background:var(--pink-soft)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d23a68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
             <h3>Memaafkan</h3>
             <p>Ketika teman berbuat salah kepada kita: <b>tidak membalas, tidak menyimpan dendam, dan berlapang dada</b> menerimanya kembali sebagai teman.</p>
             <div class="contoh"><b>Contoh sikap:</b> teman tidak sengaja merusakkan pensilku → aku memaafkannya dan tetap bermain bersama.</div>
@@ -674,10 +702,10 @@
           <article class="card">
             <h3 style="font-size:21px;margin-bottom:14px">Adab Bersin — Ada Urutannya!</h3>
             <div class="flow">
-              <div class="step"><span class="ball" style="background:var(--coral)">1</span><div class="txt"><b>Saat bersin</b>Tutup mulut dan hidung dengan tangan atau tisu, rendahkan suara, jangan menghadap orang atau makanan.</div></div>
-              <div class="step"><span class="ball" style="background:var(--coral)">2</span><div class="txt"><b>Yang bersin mengucapkan</b><span class="say">Alhamdulillah</span> <span style="color:var(--ink-soft)">(Segala puji bagi Allah)</span></div></div>
-              <div class="step"><span class="ball" style="background:var(--coral)">3</span><div class="txt"><b>Yang mendengar menjawab</b><span class="say">Yarhamukallah</span> <span style="color:var(--ink-soft)">(Semoga Allah merahmatimu)</span></div></div>
-              <div class="step"><span class="ball" style="background:var(--coral)">4</span><div class="txt"><b>Yang bersin membalas</b><span class="say">Yahdikumullah wa yushlihu balakum</span> <span style="color:var(--ink-soft)">(Semoga Allah memberi petunjuk dan memperbaiki keadaanmu)</span></div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-coral)">1</span><div class="txt"><b>Saat bersin</b>Tutup mulut dan hidung dengan tangan atau tisu, rendahkan suara, jangan menghadap orang atau makanan.</div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-coral)">2</span><div class="txt"><b>Yang bersin mengucapkan</b><span class="say">Alhamdulillah</span> <span style="color:var(--ink-soft)">(Segala puji bagi Allah)</span></div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-coral)">3</span><div class="txt"><b>Yang mendengar menjawab</b><span class="say">Yarhamukallah</span> <span style="color:var(--ink-soft)">(Semoga Allah merahmatimu)</span></div></div>
+              <div class="step"><span class="ball" style="background:var(--solid-coral)">4</span><div class="txt"><b>Yang bersin membalas</b><span class="say">Yahdikumullah wa yushlihu balakum</span> <span style="color:var(--ink-soft)">(Semoga Allah memberi petunjuk dan memperbaiki keadaanmu)</span></div></div>
             </div>
           </article>
         </div>
@@ -706,7 +734,7 @@
 
       <!-- ============ PENUTUP ============ -->
       <section>
-        <div class="sec-head"><div class="sec-num teal" style="background:var(--teal)">✓</div><h2>Malam Sebelum Ujian</h2></div>
+        <div class="sec-head"><div class="sec-num teal" style="background:var(--solid-teal)">✓</div><h2>Malam Sebelum Ujian</h2></div>
         <ul class="check">
           <li>Murojaah QS. Al-Kautsar, Al-Ma'un, dan Al-Quraisy sekali lagi</li>
           <li>Ulangi pasangan 4 kitab suci dan nabinya</li>
@@ -718,7 +746,7 @@
       </section>
 
       <footer>
-        <p class="dua">Bismillah, Faqih pasti bisa! Semangat ya!</p>
+        <p class="dua">Bismillah, Hanif pasti bisa! Semangat ya!</p>
         <p>Dibuat dari kisi-kisi resmi AAS Semester I 2026/2027 — Al-Qur'an Hadist (90 menit) &amp; Aqidah Akhlak (60 menit), Kelas 2 Salman Al Farisi, SD Muhammadiyah 1 Sedati.</p>
       </footer>
     </div>
@@ -922,7 +950,7 @@
         var starsEarned = qScore >= 12 ? 3 : (qScore >= 8 ? 2 : 1);
         var starStr = "";
         for(var i = 0; i < 3; i++) starStr += (i < starsEarned ? "★" : "☆");
-        var msg = qScore >= 12 ? "Masya Allah, luar biasa! Faqih sudah sangat siap ujian!" :
+        var msg = qScore >= 12 ? "Masya Allah, luar biasa! Hanif sudah sangat siap ujian!" :
                   qScore >= 8 ? "Hebat! Sedikit murojaah lagi, pasti makin siap!" :
                   "Bagus sudah berani mencoba! Yuk baca lagi infografisnya, lalu coba lagi.";
         quizBox.innerHTML = '<div class="final"><div class="bigstars">' + starStr + '</div>' +
