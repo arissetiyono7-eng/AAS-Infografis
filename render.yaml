@@ -1,0 +1,10 @@
+# Deploy backend ke Render (paket gratis).
+# Cara pakai: Render → New → Blueprint → pilih repo ini.
+services:
+  - type: web
+    name: aas-infografis-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
