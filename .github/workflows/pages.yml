@@ -31,6 +31,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: frontend
+      - name: Tunggu artifact siap
+        run: sleep 20
       - name: Deploy ke GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
