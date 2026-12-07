@@ -112,7 +112,13 @@
         border:2px dashed var(--amber);border-radius:16px;
         padding:10px 14px;margin:18px 0 0;font-weight:800;
       }
-      .starbar .stars{font-size:22px;letter-spacing:3px;color:var(--amber)}
+      .starbar .stars{
+        display:grid;grid-template-columns:repeat(7,30px);justify-content:center;gap:2px;
+        font-size:22px;line-height:1.2;color:var(--amber);
+        background:var(--card);border:2px solid var(--amber);border-radius:12px;
+        padding:8px 10px;
+      }
+      .starbar .stars .star{display:flex;align-items:center;justify-content:center}
       .starbar small{font-weight:700;color:var(--ink-soft)}
 
       /* ---------- NAV ---------- */
@@ -1240,8 +1246,8 @@
       }
       function renderStars(){
         var s = "";
-        for(var i = 0; i < MAXSTARS; i++) s += (i < stars ? "★" : "☆");
-        document.getElementById("starDisplay").textContent = s;
+        for(var i = 0; i < MAXSTARS; i++) s += '<span class="star">' + (i < stars ? "★" : "☆") + '</span>';
+        document.getElementById("starDisplay").innerHTML = s;
         document.getElementById("starCount").textContent = stars;
       }
 
