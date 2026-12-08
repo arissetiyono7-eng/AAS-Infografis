@@ -20,6 +20,11 @@
   var deviceId = getDeviceId();
   var bestQuizScore = 0;
 
+  // Penanda migrasi Senin-Selasa (7-8 Des 2026): true bila state sudah melewati
+  // migrasi satu-kali. Disimpan di state (bukan key terpisah) agar atomik dan
+  // idempotent; readState() ikut menyertakannya supaya sync() tidak menghapus flag.
+  var migratedMonTue = false;
+
   function readState() {
     var sources = {};
     try { sources = window.starSources || {}; } catch (e) {}
@@ -33,6 +38,7 @@
       stars: stars,
       starSources: sources,
       bestQuizScore: bestQuizScore,
+      migratedMonTue: migratedMonTue,
       updatedAt: new Date().toISOString(),
     };
   }
@@ -50,6 +56,38 @@
 
   function applyState(state) {
     if (!state) return;
+    // Migrasi satu-kali (konten Senin-Selasa 7-8 Des 2026 sudah dihapus dari app):
+    // buang 15 kunci bintang Senin-Selasa, petakan ulang hafal6-9 -> hafal0-3,
+    // hitung ulang stars dari kunci tersisa (maks 20). Idempotent via flag
+    // state.migratedMonTue; flag + state termigrasi disimpan atomik via saveLocal.
+    if (!state.migratedMonTue) {
+      var sources = state.starSources || {};
+      var dropKeys = ['hafal0', 'hafal1', 'hafal2', 'hafal3', 'hafal4', 'hafal5',
+        'game', 'cards', 'cards2',
+        'quiz1', 'quiz2', 'quiz3', 'quiz1b', 'quiz2b', 'quiz3b'];
+      var remap = { hafal6: 'hafal0', hafal7: 'hafal1', hafal8: 'hafal2', hafal9: 'hafal3' };
+      var kept = {};
+      var oldKey;
+      for (oldKey in remap) {
+        if (sources[oldKey]) kept[remap[oldKey]] = true;
+      }
+      dropKeys.forEach(function (k) { delete sources[k]; });
+      // Hapus kunci asal hafal6-9 (nilainya sudah dipetakan ke hafal0-3 di atas).
+      for (oldKey in remap) { delete sources[oldKey]; }
+      var newKey;
+      for (newKey in kept) sources[newKey] = true;
+      state.starSources = sources;
+      var count = 0;
+      var k;
+      for (k in sources) { if (sources[k]) count++; }
+      state.stars = Math.min(20, count);
+      state.updatedAt = new Date().toISOString();
+      state.migratedMonTue = true;
+      migratedMonTue = true;
+      saveLocal(state);
+    } else {
+      migratedMonTue = true;
+    }
     try {
       window.starSources = state.starSources || {};
       window.stars = state.stars || 0;
