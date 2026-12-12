@@ -25,6 +25,11 @@
   // idempotent; readState() ikut menyertakannya supaya sync() tidak menghapus flag.
   var migratedMonTue = false;
 
+  // Penanda migrasi Rabu-Jumat (9-11 Des 2026): sama seperti di atas, untuk
+  // penghapusan 6 mapel yang ujiannya sudah lewat (Praktek Ibadah, PJOK,
+  // Bahasa Inggris, Wow English, PPKN, Seni Budaya).
+  var migratedWedFri = false;
+
   function readState() {
     var sources = {};
     try { sources = window.starSources || {}; } catch (e) {}
@@ -39,6 +44,7 @@
       starSources: sources,
       bestQuizScore: bestQuizScore,
       migratedMonTue: migratedMonTue,
+      migratedWedFri: migratedWedFri,
       updatedAt: new Date().toISOString(),
     };
   }
@@ -87,6 +93,40 @@
       saveLocal(state);
     } else {
       migratedMonTue = true;
+    }
+    // Migrasi satu-kali (konten Rabu-Jumat 9-11 Des 2026 sudah dihapus dari app):
+    // buang kunci bintang 6 mapel selesai, petakan ulang hafal Matematika /
+    // Bahasa Indonesia / IPAS ke hafal0-2 mengikuti urutan kronologis baru,
+    // hitung ulang stars dari kunci tersisa (maks 15). Idempotent via flag
+    // state.migratedWedFri; flag + state termigrasi disimpan atomik via saveLocal.
+    if (!state.migratedWedFri) {
+      var sources2 = state.starSources || {};
+      // Baca dulu sebelum menghapus apa pun: 'hafal2'/'hafal3' adalah kunci lama
+      // Bahasa Indonesia/IPAS sekaligus kunci baru IPAS/Bahasa Indonesia.
+      var hadMatematikaHafal = !!sources2['hafal8'];
+      var hadBIndoHafal = !!sources2['hafal2'];
+      var hadIPASHafal = !!sources2['hafal3'];
+      var dropKeys2 = ['cards3', 'cards4', 'cards7', 'cards8', 'cards9', 'cards10',
+        'quiz1c', 'quiz2c', 'quiz3c', 'quiz1d', 'quiz2d', 'quiz3d',
+        'quiz1g', 'quiz2g', 'quiz3g', 'quiz1h', 'quiz2h', 'quiz3h',
+        'quiz1i', 'quiz2i', 'quiz3i', 'quiz1j', 'quiz2j', 'quiz3j',
+        'hafal0', 'hafal1', 'hafal2', 'hafal3', 'hafal4',
+        'hafal5', 'hafal6', 'hafal7', 'hafal8'];
+      dropKeys2.forEach(function (k) { delete sources2[k]; });
+      if (hadMatematikaHafal) sources2['hafal0'] = true;
+      if (hadBIndoHafal) sources2['hafal1'] = true;
+      if (hadIPASHafal) sources2['hafal2'] = true;
+      state.starSources = sources2;
+      var count2 = 0;
+      var k2;
+      for (k2 in sources2) { if (sources2[k2]) count2++; }
+      state.stars = Math.min(15, count2);
+      state.updatedAt = new Date().toISOString();
+      state.migratedWedFri = true;
+      migratedWedFri = true;
+      saveLocal(state);
+    } else {
+      migratedWedFri = true;
     }
     try {
       window.starSources = state.starSources || {};
